@@ -17,6 +17,8 @@
     "lint": "eslint .",
     "test:unit": "npm run test -w @tendril/shared",
     "test:unit:coverage": "npm run test:coverage -w @tendril/shared",
+    "test:integration": "npm run test:integration -w @tendril/api",
+    "db:migrate": "npm run migrate -w @tendril/api",
     "dev:api": "npm run dev -w @tendril/api",
     "dev:web": "npm run dev -w @tendril/web"
   },
