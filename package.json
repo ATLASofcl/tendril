@@ -1,0 +1,23 @@
+{
+  "name": "tendril",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26.0.0"
+  },
+  "workspaces": [
+    "packages/shared",
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "build": "npm run build -w @tendril/shared && npm run build -w @tendril/api && npm run build -w @tendril/web",
+    "typecheck": "npm run build -w @tendril/shared && npm run typecheck -w @tendril/api && npm run typecheck -w @tendril/web",
+    "dev:api": "npm run dev -w @tendril/api",
+    "dev:web": "npm run dev -w @tendril/web"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}
