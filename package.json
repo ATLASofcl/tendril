@@ -14,10 +14,18 @@
   "scripts": {
     "build": "npm run build -w @tendril/shared && npm run build -w @tendril/api && npm run build -w @tendril/web",
     "typecheck": "npm run build -w @tendril/shared && npm run typecheck -w @tendril/api && npm run typecheck -w @tendril/web",
+    "lint": "eslint .",
+    "test:unit": "npm run test -w @tendril/shared",
+    "test:unit:coverage": "npm run test:coverage -w @tendril/shared",
     "dev:api": "npm run dev -w @tendril/api",
     "dev:web": "npm run dev -w @tendril/web"
   },
   "devDependencies": {
-    "typescript": "^7.0.2"
+    "@eslint/js": "^10.0.1",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.17.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
   }
 }
