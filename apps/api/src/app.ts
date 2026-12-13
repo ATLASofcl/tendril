@@ -9,8 +9,11 @@ import type { DbPool } from "./db/pool.js";
 import { attachAuth } from "./middleware/auth.js";
 import { createHttpLogger, createLogger } from "./middleware/logger.js";
 import { AppError, errorHandler, originCsrfGuard } from "./middleware/security.js";
+import { createAnalyticsRouter } from "./routes/analytics.js";
 import { createAuthRouter, type AuthRouterOptions } from "./routes/auth.js";
+import { createHabitsRouter } from "./routes/habits.js";
 import { createHealthRouter } from "./routes/health.js";
+import { createRoutinesRouter } from "./routes/routines.js";
 
 const DEFAULT_WEB_DIST_DIR = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -41,6 +44,9 @@ export function createApp(
 
   app.use(createHealthRouter(pool));
   app.use(createAuthRouter(pool, config, options));
+  app.use(createHabitsRouter(pool));
+  app.use(createRoutinesRouter(pool));
+  app.use(createAnalyticsRouter(pool));
 
   const webDistDir = options.webDistDir ?? DEFAULT_WEB_DIST_DIR;
   if (config.nodeEnv === "production" && existsSync(webDistDir)) {

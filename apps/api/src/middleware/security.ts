@@ -1,6 +1,6 @@
 import type { ErrorRequestHandler, NextFunction, Request, RequestHandler, Response } from "express";
 import { rateLimit } from "express-rate-limit";
-import { ZodError } from "zod";
+import { z, ZodError } from "zod";
 import type { ApiError } from "@tendril/shared";
 
 export class AppError extends Error {
@@ -13,6 +13,14 @@ export class AppError extends Error {
     this.status = status;
     this.code = code;
   }
+}
+
+export function parseUuidParam(raw: unknown): string {
+  const result = z.uuid().safeParse(raw);
+  if (!result.success) {
+    throw new AppError(400, "INVALID_ID", "Expected a valid UUID identifier");
+  }
+  return result.data;
 }
 
 const MUTATING_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
